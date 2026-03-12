@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>My Personal Library</title>
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    </head>
+    <body>
+        <h1>Digital Library</h1>
+
+        <form method = "POST">
+            {% csrf_token %}
+
+            <div class = "form-group">
+                <label for="title">Book Title</label>
+                {{ form.title }}
+            </div>
+
+            <div class = "form-group">
+                <label for="author">Author</label>
+                {{ form.author }}
+            </div>
+
+            <div class = "form-group">
+                <label for="notes">Notes</label>
+                {{ form.note }}
+            </div>
+
+            <button type="submit">Add a Book</button>
+        </form>
+
+        <form method="GET" action="" class="search-form">
+            <input type="text" name="q" placeholder="Search" value="{{searchtext}}">
+            <br>
+            <button type="submit">Search</button>
+        </form>
+
+        <h2>Books</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.author }}</td>
+                    <td>{{ book.note }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </body>
+</html>

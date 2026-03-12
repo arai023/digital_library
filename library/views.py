@@ -1,3 +1,5 @@
+#Citation: https://www.geeksforgeeks.org/python/e-book-library-using-django/
+
 from django.shortcuts import render, redirect
 from .models import Book
 from .forms import AddBook
@@ -5,6 +7,8 @@ from django.db.models import Q
 
 
 def booklist(request):
+
+    #handles form submission
     
     if request.method == 'POST':
         form = AddBook(request.POST)
@@ -14,6 +18,8 @@ def booklist(request):
             return redirect('booklist')
     else:
         form = AddBook()
+
+    #handles search 
 
     searchtext = request.GET.get('q', '')
 
